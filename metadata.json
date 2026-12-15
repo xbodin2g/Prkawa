@@ -1,0 +1,6 @@
+{
+  "name": "Professeur Kawa : Entraînement Cérébral",
+  "description": "Jeu d'entraînement cérébral sur un seul écran inspiré des classiques sur console portable : calcul mental, mémoire, logique, tampon quotidien et blind-test textes à trous sur YouTube.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
