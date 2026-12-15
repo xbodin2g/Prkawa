@@ -1,12 +1,15 @@
 import React from 'react';
 import { Brain } from 'lucide-react';
+import drHappyImg from '../assets/images/dr_kawa_happy_1797290980362.jpg';
+import drTeasingImg from '../assets/images/dr_kawa_teasing_1797290980884.jpg';
+import drAmazedImg from '../assets/images/dr_kawa_amazed_1797290982106.jpg';
 
 export type DoctorMood = 'happy' | 'teasing' | 'amazed';
 
 const MOOD_IMAGE_MAP: Record<DoctorMood, string> = {
-  happy: '/src/assets/images/dr_kawa_happy_1797290980362.jpg',
-  teasing: '/src/assets/images/dr_kawa_teasing_1797290980884.jpg',
-  amazed: '/src/assets/images/dr_kawa_amazed_1797290982106.jpg',
+  happy: drHappyImg,
+  teasing: drTeasingImg,
+  amazed: drAmazedImg,
 };
 
 interface DoctorPortraitProps {

@@ -91,6 +91,24 @@ export const EXERCISES_CATALOG: ExerciseMeta[] = [
     dsOrigin: 'Classique DS — Calcul 100 (format poche)',
     durationLabel: '1 min 30',
   },
+  {
+    id: 'meowdoku',
+    title: 'Miaou-doku',
+    shortTitle: 'Miaou-doku',
+    category: 'logique',
+    subtitle: 'Placez chaque chat numéroté 1 fois par ligne, colonne et panier.',
+    dsOrigin: 'Logique Cozy — Inspiré de Meowdoku',
+    durationLabel: '2 min',
+  },
+  {
+    id: 'color_sort',
+    title: 'Tri des Fioles',
+    shortTitle: 'Color Sort',
+    category: 'logique',
+    subtitle: 'Versez les élixirs du labo pour regrouper chaque couleur par fiole.',
+    dsOrigin: 'Logique Tactile — Color Sort Puzzle',
+    durationLabel: '1 min 30',
+  },
 ];
 
 export function getGreetingQuote(name: string, brainAge: number | null, streak: number): {

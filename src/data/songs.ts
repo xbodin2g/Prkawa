@@ -4,13 +4,14 @@ export interface CuratedSongChallenge {
   artist: string;
   category: 'Chanson Française' | 'Années 80-2000' | 'Hits Actuels' | 'Classiques Mondiaux';
   searchQuery: string;
+  fallbackVideoIds: string[];
   excerptStartSec: number;
   listenDurationSec: number;
   lyricsBefore: string;
   lineWithBlank: string;
   missingAnswer: string;
   acceptedAliases?: string[];
-  wordOptions: string[]; // 8 words/chips for quick thumb selection (contains answer tokens + humorous distractors)
+  wordOptions: string[];
   hint: string;
 }
 
@@ -21,6 +22,7 @@ export const CURATED_SONGS: CuratedSongChallenge[] = [
     artist: 'Jean-Jacques Goldman',
     category: 'Années 80-2000',
     searchQuery: 'Jean-Jacques Goldman Quand la musique est bonne audio lyrics',
+    fallbackVideoIds: ['M_7G-FXQK3c', 'GI66LyjDUWY', 'CJF5cTzqEmg'],
     excerptStartSec: 42,
     listenDurationSec: 11,
     lyricsBefore: 'Quand la musique est bonne, quand la musique donne',
@@ -36,6 +38,7 @@ export const CURATED_SONGS: CuratedSongChallenge[] = [
     artist: 'Stromae',
     category: 'Hits Actuels',
     searchQuery: 'Stromae Papaoutai lyrics audio',
+    fallbackVideoIds: ['yGiFNZHDDVw', 'oiKj0Z_Xnjc', 'Ivh8rMXQIAI'],
     excerptStartSec: 50,
     listenDurationSec: 10,
     lyricsBefore: 'Dites-moi d’où il vient, enfin je saurai où je vais',
@@ -51,6 +54,7 @@ export const CURATED_SONGS: CuratedSongChallenge[] = [
     artist: 'Indochine',
     category: 'Années 80-2000',
     searchQuery: 'Indochine L aventurier lyrics',
+    fallbackVideoIds: ['rAhZ252uAQ4', 'VDe-i6l4-NU', 'YLkpzMr_Z84'],
     excerptStartSec: 63,
     listenDurationSec: 11,
     lyricsBefore: 'Égaré dans la vallée infernale, le héros s’appelle Bob Morane',
@@ -66,6 +70,7 @@ export const CURATED_SONGS: CuratedSongChallenge[] = [
     artist: 'Céline Dion',
     category: 'Chanson Française',
     searchQuery: 'Celine Dion Pour que tu m aimes encore lyrics',
+    fallbackVideoIds: ['wje9miHeV5g', 'AzaTyxMduH4', 'JOkb35bsdDc'],
     excerptStartSec: 52,
     listenDurationSec: 11,
     lyricsBefore: 'J’ai compris tous les mots, j’ai bien compris merci',
@@ -81,10 +86,11 @@ export const CURATED_SONGS: CuratedSongChallenge[] = [
     artist: 'Louise Attaque',
     category: 'Années 80-2000',
     searchQuery: 'Louise Attaque J t emmene au vent lyrics',
+    fallbackVideoIds: ['Gyh8GtBJGRY', 'BRTDC9Z5UdE', '3qn8YYS3u98'],
     excerptStartSec: 22,
     listenDurationSec: 11,
     lyricsBefore: 'Allez viens j’t’emmène au vent, je t’emmène au-dessus des gens',
-    lineWithBlank: 'Et je voudrais que tu te rappelles, notre amour est ____ ____',
+    lineWithBlank: 'Et je voudrais que tu te rappelles, notre amour est ____',
     missingAnswer: 'éternel',
     acceptedAliases: ['eternel', 'eternel et pas artificiel'],
     wordOptions: ['éternel', 'artificiel', 'fragile', 'immense', 'solennel', 'secret', 'infini', 'naturel'],
@@ -96,13 +102,14 @@ export const CURATED_SONGS: CuratedSongChallenge[] = [
     artist: 'Édith Piaf',
     category: 'Chanson Française',
     searchQuery: 'Edith Piaf La vie en rose lyrics',
+    fallbackVideoIds: ['qr33XO5lWAI', 'mP3eC6v3SGI', 'dh3kGtGV0-Y'],
     excerptStartSec: 36,
     listenDurationSec: 11,
     lyricsBefore: 'Quand il me prend dans ses bras, il me parle tout bas',
     lineWithBlank: 'Je vois la vie ____ ____',
     missingAnswer: 'en rose',
     acceptedAliases: ['en rose'],
-    wordOptions: ['en', 'rose', 'en', 'bleu', 'belle', 'douce', 'toujours', 'grande'],
+    wordOptions: ['en', 'rose', 'bleu', 'belle', 'douce', 'toujours', 'grande', 'claire'],
     hint: '2 mots — C’est le titre même de la chanson !',
   },
   {
@@ -110,11 +117,12 @@ export const CURATED_SONGS: CuratedSongChallenge[] = [
     title: 'Balance ton quoi',
     artist: 'Angèle',
     category: 'Hits Actuels',
-    searchQuery: 'Angele Balance ton quoi lyrics',
+    searchQuery: 'Angele Balance ton quoi paroles',
+    fallbackVideoIds: ['nrSbY5O9yQ0', '3Io2fGlx1_E', 'Hi7Rx3En7-k'],
     excerptStartSec: 41,
     listenDurationSec: 11,
     lyricsBefore: 'Même si tu parles mal des filles, je sais qu’au fond t’as compris',
-    lineWithBlank: 'Balance ton quoi, un jour peut-être ça ____ ____',
+    lineWithBlank: 'Balance ton quoi, un jour peut-être ça ____',
     missingAnswer: 'changera',
     acceptedAliases: ['changera', 'ca changera'],
     wordOptions: ['changera', 'passera', 'finira', 'brillera', 'viendra', 'restera', 'grandira', 'cessera'],
@@ -126,6 +134,7 @@ export const CURATED_SONGS: CuratedSongChallenge[] = [
     artist: 'Téléphone',
     category: 'Années 80-2000',
     searchQuery: 'Telephone Un autre monde lyrics',
+    fallbackVideoIds: ['I7CoB6ukFVM', 'WE86uqe5xVQ', 'ToBK1twyiqs'],
     excerptStartSec: 46,
     listenDurationSec: 11,
     lyricsBefore: 'Je rêvais d’un autre monde, où la Terre serait ronde',
@@ -141,6 +150,7 @@ export const CURATED_SONGS: CuratedSongChallenge[] = [
     artist: 'Charles Aznavour',
     category: 'Chanson Française',
     searchQuery: 'Charles Aznavour La Boheme lyrics',
+    fallbackVideoIds: ['fVfnEyLOkrM', 'LmrUeGogRbI', '724zNpXESyU'],
     excerptStartSec: 44,
     listenDurationSec: 11,
     lyricsBefore: 'La bohème, la bohème, ça voulait dire',
@@ -156,6 +166,7 @@ export const CURATED_SONGS: CuratedSongChallenge[] = [
     artist: 'Clara Luciani',
     category: 'Hits Actuels',
     searchQuery: 'Clara Luciani La Grenade lyrics',
+    fallbackVideoIds: ['5VhxVKBY1UA', '85m-Qgo9_nE', 'wbvq4lU_SQ8'],
     excerptStartSec: 46,
     listenDurationSec: 11,
     lyricsBefore: 'Hé toi, qu’est-ce que tu regardes ?',
@@ -171,10 +182,11 @@ export const CURATED_SONGS: CuratedSongChallenge[] = [
     artist: 'Daft Punk',
     category: 'Classiques Mondiaux',
     searchQuery: 'Daft Punk Get Lucky lyrics audio',
+    fallbackVideoIds: ['5glDAaCaazc', '5NV6Rdv1a3I', 'H75AFiLGd8Y'],
     excerptStartSec: 59,
     listenDurationSec: 11,
     lyricsBefore: "We've come too far to give up who we are",
-    lineWithBlank: "So let's raise the bar and our ____ ____",
+    lineWithBlank: "So let's raise the bar and our ____ ____ ____ ____",
     missingAnswer: 'cups to the stars',
     acceptedAliases: ['cups to the star', 'glasses to the stars'],
     wordOptions: ['cups', 'to', 'the', 'stars', 'hands', 'in', 'sky', 'night'],
@@ -185,7 +197,8 @@ export const CURATED_SONGS: CuratedSongChallenge[] = [
     title: 'Bohemian Rhapsody',
     artist: 'Queen',
     category: 'Classiques Mondiaux',
-    searchQuery: 'Queen Bohemian Rhapsody lyrics',
+    searchQuery: 'Queen Bohemian Rhapsody official lyrics',
+    fallbackVideoIds: ['axAtWjn3MfI', 'sBspSJWRT2E', 'vbvyNnw8Qjg'],
     excerptStartSec: 10,
     listenDurationSec: 12,
     lyricsBefore: 'Is this the real life? Is this just fantasy?',

@@ -56,6 +56,10 @@ import { ChangeMakerGame } from './games/ChangeMakerGame';
 import { MemoryWordsGame } from './games/MemoryWordsGame';
 import { PyramidGame } from './games/PyramidGame';
 import { LyricsYouTubeGame } from './games/LyricsYouTubeGame';
+import { MeowdokuGame } from './games/MeowdokuGame';
+import { ColorSortGame } from './games/ColorSortGame';
+import brainNotebookImg from './assets/images/brain_notebook_hero_1797290982211.jpg';
+import vinylBadgeImg from './assets/images/vinyl_karaoke_badge_1797290980384.jpg';
 
 type TabKey = 'home' | 'games' | 'lyrics' | 'progress';
 type ActiveActivity = ExerciseId | 'brain_test' | null;
@@ -263,6 +267,18 @@ export default function App() {
             onFinish={handleGameFinish}
             onTickTime={handleTickTime}
           />
+        ) : activeActivity === 'meowdoku' ? (
+          <MeowdokuGame
+            key={sessionKey}
+            onFinish={handleGameFinish}
+            onTickTime={handleTickTime}
+          />
+        ) : activeActivity === 'color_sort' ? (
+          <ColorSortGame
+            key={sessionKey}
+            onFinish={handleGameFinish}
+            onTickTime={handleTickTime}
+          />
         ) : (
           <LyricsYouTubeGame
             key={sessionKey}
@@ -446,7 +462,7 @@ export default function App() {
               <section className="lg:col-span-5 tactile-card rounded-3xl overflow-hidden bg-white flex flex-col justify-between">
                 <div className="aspect-[4/3] lg:aspect-auto lg:h-48 w-full overflow-hidden bg-[#FAF7F2]">
                   <img
-                    src="/src/assets/images/brain_notebook_hero_1797290982211.jpg"
+                    src={brainNotebookImg}
                     alt="Carnet d'entraînement cérébral du Professeur Kawa"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
@@ -481,7 +497,7 @@ export default function App() {
             {/* Featured Modern Challenge: On a oublié les paroles ! */}
             <section className="tactile-card rounded-3xl p-5 sm:p-6 bg-white flex flex-col sm:flex-row items-center gap-5">
               <img
-                src="/src/assets/images/vinyl_karaoke_badge_1797290980384.jpg"
+                src={vinylBadgeImg}
                 alt="Illustration vinyle et micro On a oublié les paroles"
                 referrerPolicy="no-referrer"
                 className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover border border-[#E7E2D8] shrink-0"
@@ -521,12 +537,12 @@ export default function App() {
                   }}
                   className="text-sm font-semibold text-[#E14D3B] hover:underline"
                 >
-                  Voir les 10 jeux
+                  Voir les 12 jeux
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {(['calc20', 'stroop', 'memory_numbers'] as ExerciseId[]).map((id) => {
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {(['calc20', 'meowdoku', 'color_sort', 'memory_numbers'] as ExerciseId[]).map((id) => {
                   const ex = EXERCISES_CATALOG.find((e) => e.id === id)!;
                   const rec = activeProfile.records[id];
                   return (
@@ -566,7 +582,7 @@ export default function App() {
                   Programme d’Entraînement
                 </h1>
                 <p className="text-sm text-[#57534E]">
-                  10 épreuves de calcul, mémoire, logique et musique adaptées au pouce.
+                  12 épreuves de calcul, mémoire, logique et musique adaptées au pouce.
                 </p>
               </div>
 

@@ -148,15 +148,27 @@ export const LyricsYouTubeGame: React.FC<LyricsYouTubeGameProps> = ({
     setClipState('idle');
     setClipElapsed(0);
 
+    const fallbackList: YtVideoCandidate[] = activeSong.fallbackVideoIds.map((vid) => ({
+      videoId: vid,
+      title: `${activeSong.artist} — ${activeSong.title}`,
+      author: activeSong.artist,
+      seconds: 210,
+      timestamp: '3:30',
+      thumbnail: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
+    }));
+
     fetch(`/api/yt/search?q=${encodeURIComponent(activeSong.searchQuery)}`)
-      .then((r) => r.json())
+      .then(async (r) => {
+        if (!r.ok) throw new Error('Backend search unavailable');
+        return r.json();
+      })
       .then((data) => {
         if (cancelled) return;
         const list = Array.isArray(data.results) ? (data.results as YtVideoCandidate[]) : [];
-        setCandidates(list);
+        setCandidates(list.length > 0 ? list : fallbackList);
       })
       .catch(() => {
-        if (!cancelled) setCandidates([]);
+        if (!cancelled) setCandidates(fallbackList);
       })
       .finally(() => {
         if (!cancelled) setResolvingYt(false);
@@ -340,16 +352,59 @@ export const LyricsYouTubeGame: React.FC<LyricsYouTubeGameProps> = ({
     soundFx.playTap();
     setIsSearching(true);
     setSearchError('');
+    const q = `${searchInput.trim()} lyrics`;
     try {
-      const res = await fetch(`/api/yt/search?q=${encodeURIComponent(searchInput.trim() + ' lyrics')}`);
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Erreur de recherche');
-      setSearchResults(data.results || []);
-      if (!data.results?.length) {
+      let results: YtVideoCandidate[] = [];
+      try {
+        const res = await fetch(`/api/yt/search?q=${encodeURIComponent(q)}`);
+        if (res.ok) {
+          const data = await res.json();
+          results = data.results || [];
+        }
+      } catch {
+        // Static hosting fallback below
+      }
+
+      if (results.length === 0) {
+        // Fallback to public Piped YouTube search API on static GitHub Pages
+        const pipedRes = await fetch(
+          `https://pipedapi.kavin.rocks/search?q=${encodeURIComponent(q)}&filter=videos`
+        );
+        if (pipedRes.ok) {
+          const pipedData = (await pipedRes.json()) as {
+            items?: Array<{
+              url?: string;
+              title?: string;
+              uploaderName?: string;
+              duration?: number;
+              thumbnail?: string;
+            }>;
+          };
+          results = (pipedData.items || [])
+            .map((item) => {
+              const vid = item.url?.split('v=')[1]?.split('&')[0] || '';
+              return {
+                videoId: vid,
+                title: item.title || 'YouTube',
+                author: item.uploaderName || 'YouTube',
+                seconds: item.duration || 180,
+                timestamp: item.duration
+                  ? `${Math.floor(item.duration / 60)}:${String(item.duration % 60).padStart(2, '0')}`
+                  : '3:00',
+                thumbnail: item.thumbnail || `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
+              };
+            })
+            .filter((v) => v.videoId.length >= 6)
+            .slice(0, 8);
+        }
+      }
+
+      setSearchResults(results);
+      if (results.length === 0) {
         setSearchError('Aucun extrait trouvé sur YouTube pour cette recherche.');
       }
     } catch {
-      setSearchError('Impossible de joindre la recherche YouTube.');
+      setSearchError('Recherche libre indisponible hors serveur, profitez des playlists intégrées !');
     } finally {
       setIsSearching(false);
     }
@@ -394,6 +449,7 @@ export const LyricsYouTubeGame: React.FC<LyricsYouTubeGameProps> = ({
           artist: video.author,
           category: 'Hits Actuels',
           searchQuery: video.title,
+          fallbackVideoIds: [video.videoId],
           excerptStartSec: Math.max(0, (prevLine?.start ?? chosenLine.start) - 4),
           listenDurationSec: Math.max(6, chosenLine.start - Math.max(0, (prevLine?.start ?? chosenLine.start) - 4)),
           lyricsBefore: prevLine?.text || 'Écoutez attentivement le passage…',
@@ -421,6 +477,7 @@ export const LyricsYouTubeGame: React.FC<LyricsYouTubeGameProps> = ({
       artist: video.author,
       category: 'Hits Actuels',
       searchQuery: video.title,
+      fallbackVideoIds: [video.videoId],
       excerptStartSec: 25,
       listenDurationSec: 10,
       lyricsBefore: 'Cette vidéo YouTube n’a pas de sous-titres automatiques.',

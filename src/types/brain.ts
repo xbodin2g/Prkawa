@@ -12,7 +12,9 @@ export type ExerciseId =
   | 'change_maker'
   | 'memory_words'
   | 'pyramid'
-  | 'lyrics_yt';
+  | 'lyrics_yt'
+  | 'meowdoku'
+  | 'color_sort';
 
 export type ExerciseCategory = 'calcul' | 'memoire' | 'logique' | 'musique';
 
